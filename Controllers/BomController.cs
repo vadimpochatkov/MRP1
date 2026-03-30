@@ -73,7 +73,7 @@ public class BomController : ControllerBase
     /// <param name="dto">Данные для создания (JSON в теле запроса).</param>
     /// <returns>Созданная связь.</returns>
     [HttpPost]
-    public async Task<ActionResult<BomResponseDto>> PostBom([FromQuery] BomCreateDto dto)
+    public async Task<ActionResult<BomResponseDto>> PostBom([FromBody] BomCreateDto dto)
     {
         // Проверка существования компонента
         var component = await _context.Item.FindAsync(dto.ComponentId);
@@ -98,7 +98,6 @@ public class BomController : ControllerBase
         _context.Bom.Add(bom);
         await _context.SaveChangesAsync();
 
-        // Загружаем навигационные свойства для ответа
         await _context.Entry(bom).Reference(b => b.Parent).LoadAsync();
         await _context.Entry(bom).Reference(b => b.Component).LoadAsync();
 
@@ -122,7 +121,7 @@ public class BomController : ControllerBase
     /// <param name="dto">Новые данные (JSON в теле запроса).</param>
     /// <returns>204 No Content или 400/404.</returns>
     [HttpPut("{id}")]
-    public async Task<IActionResult> PutBom(int id, [FromQuery] BomCreateDto dto)
+    public async Task<IActionResult> PutBom(int id, [FromBody] BomCreateDto dto)
     {
         var bom = await _context.Bom.FindAsync(id);
         if (bom == null)

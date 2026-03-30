@@ -26,7 +26,7 @@ public class Program
                 ReferenceHandler = ReferenceHandler.IgnoreCycles,
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
                 WriteIndented = true,
-                TypeInfoResolver = new DefaultJsonTypeInfoResolver() // добавлено
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver() 
             }));
         });
 
@@ -56,7 +56,7 @@ public class Program
                 c.DefaultModelsExpandDepth(-1);
             });
         }
-
+        app.UseStaticFiles();
         app.UseHttpsRedirection();
         app.MapControllers();
         app.Run();
